@@ -1,6 +1,6 @@
 {
   "name": "@manicjs/unocss",
-  "version": "1.0.1",
+  "version": "1.0.5",
   "homepage": "https://github.com/manic-js/plugin-unocss#readme",
   "bugs": {
     "url": "https://github.com/manic-js/plugin-unocss/issues"
@@ -27,6 +27,9 @@
   },
   "dependencies": {
     "bun-plugin-unocss": "^0.1.3"
+  },
+  "peerDependencies": {
+    "manicjs": ">=1.0.0"
   },
   "devDependencies": {},
   "files": [
