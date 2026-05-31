@@ -1,0 +1,8 @@
+node_modules
+src
+tests
+tsconfig.json
+tsconfig.typecheck.json
+.oxfmt.json
+.oxlintrc.json
+.ci-build
