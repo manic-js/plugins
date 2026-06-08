@@ -16,8 +16,8 @@ bun add @manicjs/unocss
 ## Usage
 
 ```ts
-import { defineConfig } from 'manicjs/config';
-import { unocss } from '@manicjs/unocss';
+import { defineConfig } from "manicjs/config";
+import { unocss } from "@manicjs/unocss";
 
 export default defineConfig({
   plugins: [unocss()],
