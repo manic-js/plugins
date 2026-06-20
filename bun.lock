@@ -1,0 +1,15 @@
+{
+  "lockfileVersion": 1,
+  "configVersion": 1,
+  "workspaces": {
+    "": {
+      "name": "@manicjs/unocss",
+      "dependencies": {
+        "bun-plugin-unocss": "^0.1.3",
+      },
+    },
+  },
+  "packages": {
+    "bun-plugin-unocss": ["bun-plugin-unocss@0.1.3", "", {}, "sha512-alior9JEeeK/0SniQfjfeOKw4r7dwXg9D+C4yKyg2csvaC6FO66lUI7ps9RBECQbgXgm15AUtnIIpUNYMrEAkQ=="],
+  }
+}

@@ -1,11 +1,16 @@
-# `@manicjs/unocss`
+<img src="https://raw.githubusercontent.com/manic-js/manic/main/demo/assets/wordmark.svg" alt="Manic" width="300" />
 
-Official Manic plugin for UnoCSS integration.
+[![npm version](https://img.shields.io/npm/v/%40manicjs%2Funocss?logo=npm)](https://www.npmjs.com/package/@manicjs/unocss)
+[![Bun](https://img.shields.io/badge/runtime-Bun-black?logo=bun)](https://bun.sh)
+[![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)](https://opensource.org/licenses/GPL-3.0)
+
+The fastest framework for React.
 
 ## Documentation
 
 - Website: [manicjs.tech](https://www.manicjs.tech/)
-- Plugin docs: [manicjs.tech/docs/framework/plugins/unocss](https://www.manicjs.tech/docs/framework/plugins/unocss)
+- Docs: [manicjs.tech/docs](https://www.manicjs.tech/docs)
+- Package docs: [https://www.manicjs.tech/docs/framework/plugins/unocss](https://www.manicjs.tech/docs/framework/plugins/unocss)
 
 ## Install
 
@@ -16,8 +21,8 @@ bun add @manicjs/unocss
 ## Usage
 
 ```ts
-import { defineConfig } from "manicjs/config";
-import { unocss } from "@manicjs/unocss";
+import { defineConfig } from 'manicjs/config';
+import { unocss } from '@manicjs/unocss';
 
 export default defineConfig({
   plugins: [unocss()],
