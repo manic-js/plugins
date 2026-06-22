@@ -1,5 +1,0 @@
-$ bunx --bun oxfmt --check --config .oxfmt.json .
-Checking formatting...
-
-All matched files use the correct format.
-Finished in 1041ms on 8 files using 8 threads.
