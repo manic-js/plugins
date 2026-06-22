@@ -1,0 +1,10 @@
+node_modules/
+.turbo/
+**/.turbo/
+dist/
+.ci-build/
+coverage/
+*.tgz
+.DS_Store
+.env
+.env.*.local
