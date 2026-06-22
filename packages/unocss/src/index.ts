@@ -7,7 +7,7 @@ import type { UserConfig } from 'unocss';
  * Uses bun-plugin-unocss for hot reloading support.
  * Config is read from uno.config.ts in the project root.
  *
- * @param config - Config is ignored — use uno.config.ts instead
+ * @param _config - Config is ignored — use uno.config.ts instead
  * @returns ManicPlugin for UnoCSS
  * @see https://www.manicjs.tech/docs/framework/plugins/unocss#quick-start
  *
@@ -16,7 +16,7 @@ import type { UserConfig } from 'unocss';
  *
  * unocss()
  */
-export function unocss(config?: UserConfig): ManicPlugin {
+export function unocss(_config?: UserConfig): ManicPlugin {
   // bun-plugin-unocss auto-detects uno.config.ts in the project root.
   // Pass config via uno.config.ts for full customization.
   return {

@@ -36,29 +36,29 @@ bun add @manicjs/pwa
 ## Usage
 
 ```ts
-import { defineConfig } from "manicjs/config";
-import { pwa } from "@manicjs/pwa";
+import { defineConfig } from 'manicjs/config';
+import { pwa } from '@manicjs/pwa';
 
 export default defineConfig({
   plugins: [
     pwa({
-      name: "My Manic App",
-      shortName: "Manic App",
-      description: "An installable Manic application.",
-      themeColor: "#0a0a0a",
-      backgroundColor: "#0a0a0a",
+      name: 'My Manic App',
+      shortName: 'Manic App',
+      description: 'An installable Manic application.',
+      themeColor: '#0a0a0a',
+      backgroundColor: '#0a0a0a',
       icons: [
         {
-          src: "/assets/pwa/icon-192.png",
-          sizes: "192x192",
-          type: "image/png",
-          purpose: "any",
+          src: '/assets/pwa/icon-192.png',
+          sizes: '192x192',
+          type: 'image/png',
+          purpose: 'any',
         },
         {
-          src: "/assets/pwa/icon-512.png",
-          sizes: "512x512",
-          type: "image/png",
-          purpose: "maskable",
+          src: '/assets/pwa/icon-512.png',
+          sizes: '512x512',
+          type: 'image/png',
+          purpose: 'maskable',
         },
       ],
     }),

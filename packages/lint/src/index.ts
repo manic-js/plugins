@@ -9,10 +9,15 @@ const noRawImgElementRule = {
   create(context: any) {
     return {
       JSXOpeningElement(node: any) {
-        if (node.name && node.name.type === 'JSXIdentifier' && node.name.name === 'img') {
+        if (
+          node.name &&
+          node.name.type === 'JSXIdentifier' &&
+          node.name.name === 'img'
+        ) {
           context.report({
             node,
-            message: "Raw <img> tag found. Use <Image /> from 'manicjs/router' for automatic layout stability and SIMD image compression.",
+            message:
+              "Raw <img> tag found. Use <Image /> from 'manicjs/router' for automatic layout stability and SIMD image compression.",
           });
         }
       },
@@ -31,10 +36,15 @@ const noRawAnchorElementRule = {
   create(context: any) {
     return {
       JSXOpeningElement(node: any) {
-        if (node.name && node.name.type === 'JSXIdentifier' && node.name.name === 'a') {
+        if (
+          node.name &&
+          node.name.type === 'JSXIdentifier' &&
+          node.name.name === 'a'
+        ) {
           context.report({
             node,
-            message: "Raw <a> tag found. Use <Link /> from 'manicjs/router' for client-side routing.",
+            message:
+              "Raw <a> tag found. Use <Link /> from 'manicjs/router' for client-side routing.",
           });
         }
       },
@@ -67,7 +77,11 @@ const imageNeedsDimensionsRule = {
   create(context: any) {
     return {
       JSXOpeningElement(node: any) {
-        if (!node.name || node.name.type !== 'JSXIdentifier' || node.name.name !== 'Image') {
+        if (
+          !node.name ||
+          node.name.type !== 'JSXIdentifier' ||
+          node.name.name !== 'Image'
+        ) {
           return;
         }
 
@@ -77,7 +91,11 @@ const imageNeedsDimensionsRule = {
 
         const attributes = node.attributes || [];
         for (const attr of attributes) {
-          if (attr.type !== 'JSXAttribute' || !attr.name || attr.name.type !== 'JSXIdentifier') {
+          if (
+            attr.type !== 'JSXAttribute' ||
+            !attr.name ||
+            attr.name.type !== 'JSXIdentifier'
+          ) {
             continue;
           }
 
@@ -96,7 +114,8 @@ const imageNeedsDimensionsRule = {
         if (!hasWidth && !hasHeight && !isSvg) {
           context.report({
             node,
-            message: "<Image /> tag missing both \"width\" and \"height\" attributes. Adding dimensions improves CLS performance.",
+            message:
+              '<Image /> tag missing both "width" and "height" attributes. Adding dimensions improves CLS performance.',
           });
         }
       },
@@ -116,7 +135,8 @@ const routesRequireDefaultExportRule = {
     const filename = context.filename || '';
     // Normalize path separators to avoid windows vs unix issues
     const normalized = filename.replace(/\\/g, '/');
-    const isRouteFile = normalized.includes('app/routes/') && !/[\\/]~[^\\/]*$/.test(normalized);
+    const isRouteFile =
+      normalized.includes('app/routes/') && !/[\\/]~[^\\/]*$/.test(normalized);
 
     if (!isRouteFile) {
       return {};
@@ -141,7 +161,8 @@ const routesRequireDefaultExportRule = {
         if (!hasDefaultExport) {
           context.report({
             node,
-            message: 'Route files under app/routes/ must have a default export representing the page component.',
+            message:
+              'Route files under app/routes/ must have a default export representing the page component.',
           });
         }
       },
@@ -167,15 +188,24 @@ const noSiblingRouteImportRule = {
           return;
         }
         const importPath = node.source.value;
-        const isRelative = importPath.startsWith('.') || importPath.startsWith('/');
+        const isRelative =
+          importPath.startsWith('.') || importPath.startsWith('/');
         if (isRelative) {
           // If the import path itself refers to a route, or we are within a routes folder and importing a sibling that is a route file (does not contain ~)
-          const isRouteImport = importPath.includes('routes/') || 
-            (normalized.includes('app/routes/') && !importPath.includes('/~') && !importPath.includes('.~'));
-          if (isRouteImport && !/[\\/]~/.test(importPath) && !importPath.endsWith('~')) {
+          const isRouteImport =
+            importPath.includes('routes/') ||
+            (normalized.includes('app/routes/') &&
+              !importPath.includes('/~') &&
+              !importPath.includes('.~'));
+          if (
+            isRouteImport &&
+            !/[\\/]~/.test(importPath) &&
+            !importPath.endsWith('~')
+          ) {
             context.report({
               node,
-              message: 'Do not import directly from another route file. Move shared components or utilities to a shared file (e.g. prefixed with "~" like "~components.tsx" or under "app/components/").',
+              message:
+                'Do not import directly from another route file. Move shared components or utilities to a shared file (e.g. prefixed with "~" like "~components.tsx" or under "app/components/").',
             });
           }
         }

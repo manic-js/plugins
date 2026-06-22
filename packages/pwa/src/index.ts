@@ -1,17 +1,17 @@
-import { createPlugin } from "manicjs/config";
+import { createPlugin } from 'manicjs/config';
 
 export interface PwaIcon {
   src: string;
   sizes: string;
   type?: string;
-  purpose?: "any" | "maskable" | "monochrome" | "any maskable";
+  purpose?: 'any' | 'maskable' | 'monochrome' | 'any maskable';
 }
 
 export interface PwaScreenshot {
   src: string;
   sizes?: string;
   type?: string;
-  formFactor?: "narrow" | "wide";
+  formFactor?: 'narrow' | 'wide';
   label?: string;
 }
 
@@ -27,7 +27,7 @@ export interface PwaAppleConfig {
   /** @default true */
   capable?: boolean;
   /** @default "default" */
-  statusBarStyle?: "default" | "black" | "black-translucent";
+  statusBarStyle?: 'default' | 'black' | 'black-translucent';
   title?: string;
   touchIcon?: string;
 }
@@ -35,7 +35,7 @@ export interface PwaAppleConfig {
 export interface PwaRuntimeCache {
   pathPrefix: string;
   /** @default "cache-first" */
-  strategy?: "cache-first" | "network-first" | "stale-while-revalidate";
+  strategy?: 'cache-first' | 'network-first' | 'stale-while-revalidate';
   cacheName?: string;
   maxAgeSeconds?: number;
 }
@@ -62,21 +62,21 @@ export interface PwaConfig {
   /** @default "/" */
   scope?: string;
   /** @default "standalone" */
-  display?: "fullscreen" | "standalone" | "minimal-ui" | "browser";
+  display?: 'fullscreen' | 'standalone' | 'minimal-ui' | 'browser';
   /** @default "#ffffff" */
   backgroundColor?: string;
   /** @default "#000000" */
   themeColor?: string;
   /** @default "any" */
   orientation?:
-    | "any"
-    | "natural"
-    | "landscape"
-    | "landscape-primary"
-    | "landscape-secondary"
-    | "portrait"
-    | "portrait-primary"
-    | "portrait-secondary";
+    | 'any'
+    | 'natural'
+    | 'landscape'
+    | 'landscape-primary'
+    | 'landscape-secondary'
+    | 'portrait'
+    | 'portrait-primary'
+    | 'portrait-secondary';
   lang?: string;
   categories?: string[];
   icons?: PwaIcon[];
@@ -145,12 +145,14 @@ interface WebAppManifest {
   lang?: string;
   categories?: string[];
   icons?: PwaIcon[];
-  screenshots?: Array<Omit<PwaScreenshot, "formFactor"> & { form_factor?: "narrow" | "wide" }>;
-  shortcuts?: Array<Omit<PwaShortcut, "shortName"> & { short_name?: string }>;
+  screenshots?: Array<
+    Omit<PwaScreenshot, 'formFactor'> & { form_factor?: 'narrow' | 'wide' }
+  >;
+  shortcuts?: Array<Omit<PwaShortcut, 'shortName'> & { short_name?: string }>;
 }
 
 function normalizePublicPath(path: string): string {
-  return path.startsWith("/") ? path : `/${path}`;
+  return path.startsWith('/') ? path : `/${path}`;
 }
 
 function uniqueStrings(values: string[]): string[] {
@@ -159,21 +161,23 @@ function uniqueStrings(values: string[]): string[] {
 
 function escapeHtml(value: string): string {
   return value
-    .replaceAll("&", "&amp;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;");
+    .replaceAll('&', '&amp;')
+    .replaceAll('"', '&quot;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;');
 }
 
-function buildManifest(config: PwaConfig): WebAppManifest & Record<string, unknown> {
+function buildManifest(
+  config: PwaConfig
+): WebAppManifest & Record<string, unknown> {
   const manifest: WebAppManifest & Record<string, unknown> = {
     name: config.name,
-    start_url: config.startUrl ?? "/",
-    scope: config.scope ?? "/",
-    display: config.display ?? "standalone",
-    background_color: config.backgroundColor ?? "#ffffff",
-    theme_color: config.themeColor ?? "#000000",
-    orientation: config.orientation ?? "any",
+    start_url: config.startUrl ?? '/',
+    scope: config.scope ?? '/',
+    display: config.display ?? 'standalone',
+    background_color: config.backgroundColor ?? '#ffffff',
+    theme_color: config.themeColor ?? '#000000',
+    orientation: config.orientation ?? 'any',
     ...config.manifest,
   };
 
@@ -183,13 +187,13 @@ function buildManifest(config: PwaConfig): WebAppManifest & Record<string, unkno
   if (config.categories?.length) manifest.categories = config.categories;
   if (config.icons?.length) manifest.icons = config.icons;
   if (config.screenshots?.length) {
-    manifest.screenshots = config.screenshots.map((screenshot) => {
+    manifest.screenshots = config.screenshots.map(screenshot => {
       const { formFactor, ...rest } = screenshot;
       return formFactor ? { ...rest, form_factor: formFactor } : rest;
     });
   }
   if (config.shortcuts?.length) {
-    manifest.shortcuts = config.shortcuts.map((shortcut) => {
+    manifest.shortcuts = config.shortcuts.map(shortcut => {
       const { shortName, ...rest } = shortcut;
       return shortName ? { ...rest, short_name: shortName } : rest;
     });
@@ -201,26 +205,32 @@ function buildManifest(config: PwaConfig): WebAppManifest & Record<string, unkno
 function buildServiceWorker(config: PwaConfig, manifestPath: string): string {
   if (config.serviceWorker) return config.serviceWorker;
 
-  const cacheName = config.cacheName ?? "manic-pwa-v1";
-  const iconUrls = config.icons?.map((icon) => icon.src) ?? [];
+  const cacheName = config.cacheName ?? 'manic-pwa-v1';
+  const iconUrls = config.icons?.map(icon => icon.src) ?? [];
   const offline = config.offline ?? true;
   const update = config.update ?? {};
   const precache = uniqueStrings([
-    "/",
-    "/index.html",
+    '/',
+    '/index.html',
     manifestPath,
     ...(config.precache ?? []),
     ...iconUrls,
-  ]).map((path) => normalizePublicPath(path));
-  const cacheablePathPrefixes = config.cacheablePathPrefixes ?? ["/assets/", "/chunks/", "/_bun/"];
+  ]).map(path => normalizePublicPath(path));
+  const cacheablePathPrefixes = config.cacheablePathPrefixes ?? [
+    '/assets/',
+    '/chunks/',
+    '/_bun/',
+  ];
   const runtimeCaches =
     config.runtimeCaches ??
-    cacheablePathPrefixes.map((pathPrefix) => ({
+    cacheablePathPrefixes.map(pathPrefix => ({
       pathPrefix,
-      strategy: "cache-first" as const,
+      strategy: 'cache-first' as const,
     }));
   const defaultMaxAge = config.cacheMaxAgeSeconds ?? null;
-  const navigationFallback = normalizePublicPath(config.navigationFallback ?? "/index.html");
+  const navigationFallback = normalizePublicPath(
+    config.navigationFallback ?? '/index.html'
+  );
   const offlineFallback = config.offlineFallback
     ? normalizePublicPath(config.offlineFallback)
     : null;
@@ -330,7 +340,7 @@ self.addEventListener('install', function (event) {
         );
       })
       .then(function () {
-        ${(update.skipWaiting ?? true) ? "return self.skipWaiting();" : "return undefined;"}
+        ${(update.skipWaiting ?? true) ? 'return self.skipWaiting();' : 'return undefined;'}
       })
   );
 });
@@ -347,7 +357,7 @@ self.addEventListener('activate', function (event) {
         );
       })
       .then(function () {
-        ${(update.clientsClaim ?? true) ? "return self.clients.claim();" : "return undefined;"}
+        ${(update.clientsClaim ?? true) ? 'return self.clients.claim();' : 'return undefined;'}
       })
   );
 });
@@ -413,7 +423,7 @@ function buildRegisterScript(
   serviceWorkerPath: string,
   serviceWorkerScope: string,
   registerOnLocalhost: boolean,
-  update: PwaUpdateConfig = {},
+  update: PwaUpdateConfig = {}
 ): string {
   const refreshOnUpdate = update.refreshOnUpdate ?? true;
   const checkOnLoad = update.checkOnLoad ?? true;
@@ -431,7 +441,7 @@ ${
     window.location.reload();
   });
 `
-    : ""
+    : ''
 }
   window.addEventListener('load', function () {
     var host = window.location.hostname;
@@ -455,7 +465,7 @@ ${
     navigator.serviceWorker
       .register(${JSON.stringify(serviceWorkerPath)}, { scope: ${JSON.stringify(serviceWorkerScope)} })
       .then(function (registration) {
-        ${checkOnLoad ? "registration.update();" : ""}
+        ${checkOnLoad ? 'registration.update();' : ''}
       })
       .catch(function (error) {
         console.error('[Manic PWA] Service Worker registration failed', error);
@@ -466,7 +476,7 @@ ${
 }
 
 function buildHtml(config: PwaConfig, manifestPath: string): string {
-  const themeColor = config.themeColor ?? "#000000";
+  const themeColor = config.themeColor ?? '#000000';
   const tags = [
     `<link rel="manifest" href="${escapeHtml(manifestPath)}">`,
     `<meta name="theme-color" content="${escapeHtml(themeColor)}">`,
@@ -479,33 +489,35 @@ function buildHtml(config: PwaConfig, manifestPath: string): string {
     }
     tags.push(
       `<meta name="apple-mobile-web-app-status-bar-style" content="${escapeHtml(
-        apple.statusBarStyle ?? "default",
-      )}">`,
+        apple.statusBarStyle ?? 'default'
+      )}">`
     );
     if (apple.title ?? config.shortName ?? config.name) {
       tags.push(
         `<meta name="apple-mobile-web-app-title" content="${escapeHtml(
-          apple.title ?? config.shortName ?? config.name,
-        )}">`,
+          apple.title ?? config.shortName ?? config.name
+        )}">`
       );
     }
     if (apple.touchIcon) {
-      tags.push(`<link rel="apple-touch-icon" href="${escapeHtml(apple.touchIcon)}">`);
+      tags.push(
+        `<link rel="apple-touch-icon" href="${escapeHtml(apple.touchIcon)}">`
+      );
     }
   }
 
   if (config.register ?? true) {
     tags.push(
       buildRegisterScript(
-        normalizePublicPath(config.serviceWorkerPath ?? "/sw.js"),
-        config.serviceWorkerScope ?? "/",
+        normalizePublicPath(config.serviceWorkerPath ?? '/sw.js'),
+        config.serviceWorkerScope ?? '/',
         config.registerOnLocalhost ?? false,
-        config.update,
-      ),
+        config.update
+      )
     );
   }
 
-  return tags.join("\n");
+  return tags.join('\n');
 }
 
 /**
@@ -532,28 +544,35 @@ function buildHtml(config: PwaConfig, manifestPath: string): string {
  * })
  */
 export function pwa(config: Partial<PwaConfig> = {}) {
-  const manifestPath = normalizePublicPath(config.manifestPath ?? "/manifest.json");
-  const serviceWorkerPath = normalizePublicPath(config.serviceWorkerPath ?? "/sw.js");
+  const manifestPath = normalizePublicPath(
+    config.manifestPath ?? '/manifest.json'
+  );
+  const serviceWorkerPath = normalizePublicPath(
+    config.serviceWorkerPath ?? '/sw.js'
+  );
 
   const getResolvedConfig = async (ctx: any) => {
     const seoPlugin = ctx?.config?.plugins?.find(
-      (p: any) => p.name === "seo" || p.name === "@manicjs/seo",
+      (p: any) => p.name === 'seo' || p.name === '@manicjs/seo'
     );
     const seoConfig = (seoPlugin as any)?.config || {};
 
-    const name = config.name || seoConfig.title || ctx?.config?.app?.name || "Manic App";
+    const name =
+      config.name || seoConfig.title || ctx?.config?.app?.name || 'Manic App';
     const shortName = config.shortName || name;
     const description = config.description || seoConfig.description;
 
     let icons = config.icons;
     if (!icons || icons.length === 0) {
-      let faviconHref = "";
+      let faviconHref = '';
       try {
         const indexPath = `${ctx.cwd}/app/index.html`;
         if (await Bun.file(indexPath).exists()) {
           const htmlContent = await Bun.file(indexPath).text();
-          const match = htmlContent.match(/<link[^>]*rel="[^"]*icon[^"]*"[^>]*href="([^"]+)"/iu);
-          if (match) {
+          const match = htmlContent.match(
+            /<link[^>]*rel="[^"]*icon[^"]*"[^>]*href="([^"]+)"/iu
+          );
+          if (match?.[1]) {
             faviconHref = match[1];
           }
         }
@@ -562,17 +581,17 @@ export function pwa(config: Partial<PwaConfig> = {}) {
       }
 
       if (!faviconHref) {
-        faviconHref = "/favicon.ico";
+        faviconHref = '/favicon.ico';
       }
 
-      let iconType = "image/x-icon";
-      if (faviconHref.endsWith(".png")) iconType = "image/png";
-      else if (faviconHref.endsWith(".svg")) iconType = "image/svg+xml";
+      let iconType = 'image/x-icon';
+      if (faviconHref.endsWith('.png')) iconType = 'image/png';
+      else if (faviconHref.endsWith('.svg')) iconType = 'image/svg+xml';
 
       icons = [
         {
           src: faviconHref,
-          sizes: "any",
+          sizes: 'any',
           type: iconType,
         },
       ];
@@ -588,29 +607,31 @@ export function pwa(config: Partial<PwaConfig> = {}) {
   };
 
   return createPlugin({
-    name: "@manicjs/pwa",
+    name: '@manicjs/pwa',
     staticFiles: [
       {
         path: manifestPath,
-        content: async (ctx) => {
+        content: async ctx => {
           const resolved = await getResolvedConfig(ctx);
           return JSON.stringify(buildManifest(resolved), null, 2);
         },
-        contentType: "application/manifest+json; charset=utf-8",
+        contentType: 'application/manifest+json; charset=utf-8',
       },
       {
         path: serviceWorkerPath,
-        content: async (ctx) => {
+        content: async ctx => {
           const resolved = await getResolvedConfig(ctx);
           return buildServiceWorker(resolved, manifestPath);
         },
-        contentType: "application/javascript; charset=utf-8",
+        contentType: 'application/javascript; charset=utf-8',
       },
     ],
     async configureServer(ctx) {
       const resolved = await getResolvedConfig(ctx);
       const html = buildHtml({ ...resolved, serviceWorkerPath }, manifestPath);
-      ctx.addLinkHeader?.(`<${manifestPath}>; rel="manifest"; type="application/manifest+json"`);
+      ctx.addLinkHeader?.(
+        `<${manifestPath}>; rel="manifest"; type="application/manifest+json"`
+      );
       ctx.injectHtml(html);
     },
     async build(ctx) {

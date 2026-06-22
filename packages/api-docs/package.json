@@ -1,6 +1,6 @@
 {
   "name": "@manicjs/api-docs",
-  "version": "1.0.5",
+  "version": "2.0.0-alpha.0",
   "description": "Scalar API docs plugin for Manic framework",
   "keywords": [
     "api",
@@ -9,15 +9,15 @@
     "openapi",
     "scalar"
   ],
-  "homepage": "https://github.com/manic-js/plugin-api-docs#readme",
+  "homepage": "https://github.com/manic-js/plugins#readme",
   "bugs": {
-    "url": "https://github.com/manic-js/plugin-api-docs/issues"
+    "url": "https://github.com/manic-js/plugins/issues"
   },
   "license": "GPL-3.0",
   "author": "Rahuletto",
   "repository": {
     "type": "git",
-    "url": "https://github.com/manic-js/plugin-api-docs"
+    "url": "https://github.com/manic-js/plugins"
   },
   "files": [
     "src",
@@ -43,7 +43,10 @@
     "ci:build": "if bun run | grep -q \"^ build$\"; then bun run build; elif [ -f src/index.ts ]; then bun build src/index.ts --target bun --outdir .ci-build; elif [ -f index.ts ]; then bun build index.ts --target bun --outdir .ci-build; else echo \"No build entrypoint found\"; exit 1; fi",
     "ci:test": "bun run test",
     "ci:compliance": "test -f CODE_OF_CONDUCT.md && test -f LICENSE && test -f README.md",
-    "test": "bun test --timeout 30000"
+    "test": "bun test --timeout 30000",
+    "lint": "bunx --bun oxlint --config .oxlintrc.json .",
+    "format:check": "bunx --bun oxfmt --check --config .oxfmt.json .",
+    "typecheck": "bunx --bun tsc --noEmit --skipLibCheck --module esnext --moduleResolution bundler --target es2022 src/index.ts"
   },
   "dependencies": {
     "@scalar/hono-api-reference": "^0.10.14",
@@ -55,6 +58,6 @@
     "fumadocs-docgen": "^3.0.10"
   },
   "peerDependencies": {
-    "manicjs": ">=1.0.0"
+    "manicjs": ">=2.0.0-alpha.0 <3.0.0"
   }
 }

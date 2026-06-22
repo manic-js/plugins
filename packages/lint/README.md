@@ -15,6 +15,7 @@ It ships with a custom build pipeline, first-class plugin architecture, and prod
 ## Features
 
 Provides ESLint-compatible AST rules running natively within Oxlint:
+
 - `manic/no-raw-img-element`: Banned raw `<img>` tag in favor of `<Image />` component.
 - `manic/no-raw-anchor-element`: Banned raw `<a>` tag in favor of `<Link />` component.
 - `manic/image-needs-dimensions`: Requirements for layout stability (both `width` and `height` properties) on `<Image />` component.
@@ -31,9 +32,7 @@ Configure it inside `.oxlintrc.json`:
 
 ```json
 {
-  "jsPlugins": [
-    "@manicjs/lint"
-  ],
+  "jsPlugins": ["@manicjs/lint"],
   "rules": {
     "manic/no-raw-img-element": "warn",
     "manic/no-raw-anchor-element": "warn",
