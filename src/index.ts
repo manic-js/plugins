@@ -1,5 +1,5 @@
-import type { ManicPlugin } from "manicjs/config";
-import type { UserConfig } from "unocss";
+import type { ManicPlugin } from 'manicjs/config';
+import type { UserConfig } from 'unocss';
 
 /**
  * Creates an UnoCSS plugin for Manic.
@@ -20,7 +20,7 @@ export function unocss(config?: UserConfig): ManicPlugin {
   // bun-plugin-unocss auto-detects uno.config.ts in the project root.
   // Pass config via uno.config.ts for full customization.
   return {
-    name: "@manicjs/unocss",
+    name: '@manicjs/unocss',
     bunfig: `[serve.static]\nplugins = ["bun-plugin-unocss"]`,
   };
 }
