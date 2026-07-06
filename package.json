@@ -1,6 +1,6 @@
 {
   "name": "@manicjs/unocss",
-  "version": "1.0.1",
+  "version": "1.0.1-canary.0",
   "homepage": "https://github.com/manic-js/plugin-unocss#readme",
   "bugs": {
     "url": "https://github.com/manic-js/plugin-unocss/issues"
